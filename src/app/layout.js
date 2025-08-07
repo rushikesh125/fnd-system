@@ -28,7 +28,10 @@ export default function RootLayout({ children }) {
       >
         <ReduxProvider>
           <NavBar/>
-          {children}</ReduxProvider>
+          <div className="pt-20">
+            {children}
+          </div>
+          </ReduxProvider>
 
         <Toaster />
       </body>
