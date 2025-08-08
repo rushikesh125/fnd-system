@@ -113,7 +113,7 @@ export default function NewsDetailPage() {
             </CardContent>
           </Card>
         </div>
-        <div className='w-full md:w-1/2 mx-2 md:mx-5 border-gray-200 shadow-md rounded-lg p-2'>
+        <div className='w-full md:w-1/2 mx-2 md:mx-5 border-gray-200 shadow-md rounded-lg'>
         <ReportSection newsData={article}/>
         </div>
         </div>
