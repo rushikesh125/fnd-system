@@ -91,15 +91,35 @@ const ReportSection = ({ newsData }) => {
   );
 
   const ScoreBadge = ({ score, label }) => {
+    // Convert 0-1 score to percentage for display
+    const percentage = Math.round(score * 100);
     const getColor = () => {
-      if (score >= 80) return "bg-green-100 text-green-800";
-      if (score >= 60) return "bg-yellow-100 text-yellow-800";
+      if (percentage >= 80) return "bg-green-100 text-green-800";
+      if (percentage >= 60) return "bg-yellow-100 text-yellow-800";
       return "bg-red-100 text-red-800";
     };
 
     return (
       <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getColor()}`}>
-        <span>{label}: {score.toFixed(0)}%</span>
+        <span>{label}: {percentage}%</span>
+      </div>
+    );
+  };
+
+  const ScoreBar = ({ score }) => {
+    // Convert 0-1 score to percentage for bar width
+    const percentage = Math.round(score * 100);
+    let colorClass = "bg-red-500";
+    
+    if (percentage >= 80) colorClass = "bg-green-500";
+    else if (percentage >= 60) colorClass = "bg-yellow-500";
+    
+    return (
+      <div className="w-full bg-gray-200 rounded-full h-2.5">
+        <div 
+          className={`h-2.5 rounded-full ${colorClass}`} 
+          style={{ width: `${percentage}%` }}
+        ></div>
       </div>
     );
   };
@@ -166,20 +186,15 @@ const ReportSection = ({ newsData }) => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <InfoCard title="Credibility Score" className="text-center">
                   <div className="text-3xl font-bold text-purple-600 my-2">
-                    {report.overall_assessment.credibility_score.toFixed(0)}%
+                    {Math.round(report.overall_assessment.credibility_score * 100)}%
                   </div>
-                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"
-                      style={{ width: `${report.overall_assessment.credibility_score}%` }}
-                    ></div>
-                  </div>
+                  <ScoreBar score={report.overall_assessment.credibility_score} />
                 </InfoCard>
                 
                 <InfoCard title="Classification">
                   <ScoreBadge 
                     score={report.overall_assessment.credibility_score} 
-                    label={report.overall_assessment.credibility_score >= 70 ? "Likely Real" : "Likely Fake"} 
+                    label={report.overall_assessment.credibility_score >= 0.7 ? "Likely Real" : "Likely Fake"} 
                   />
                 </InfoCard>
                 
