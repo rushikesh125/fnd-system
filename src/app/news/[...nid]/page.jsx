@@ -8,12 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { newsBaseURL } from '@/lib/constants';
+import ReportSection from '@/components/ReportSection';
 
 export default function NewsDetailPage() {
   const { nid } = useParams();
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
 
   // Join nid array to reconstruct full path (e.g., politics/2025/aug/07/reeves-starmer...)
   const articleId = Array.isArray(nid) ? nid.join('/') : nid;
@@ -74,7 +76,9 @@ export default function NewsDetailPage() {
           </Button>
         </div>
       ) : article ? (
-        <div className="max-w-4xl mx-auto">
+        <>
+        <div className='lg:flex'>
+          <div className="w-full md:w-1/2 mx-2 md:mx-5">
           <Button asChild className="mb-6 bg-theme-purple text-white hover:bg-theme-purple/80 transition-colors">
             <a href="/">
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -109,6 +113,11 @@ export default function NewsDetailPage() {
             </CardContent>
           </Card>
         </div>
+        <div className='w-full md:w-1/2 mx-2 md:mx-5 border-gray-200 shadow-md rounded-lg p-2'>
+        <ReportSection newsData={article}/>
+        </div>
+        </div>
+        </>
       ) : (
         <p className="text-center text-gray-600">No article data available.</p>
       )}
